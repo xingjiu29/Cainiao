@@ -7,39 +7,47 @@
 #loon_version = 3.5.3(1014)
 
 [Rule]
-DOMAIN, amdc.m.taobao.com, REJECT
-AND, ((DOMAIN, cn-acs.m.cainiao.com), (PROTOCOL, UDP)), REJECT
-AND, ((DOMAIN, e2e-mtop.cainiao.com), (PROTOCOL, UDP)), REJECT
-AND, ((DOMAIN, netflow-mtop.cainiao.com), (PROTOCOL, UDP)), REJECT
-AND, ((DOMAIN, netflow-reply-mtop.cainiao.com), (PROTOCOL, UDP)), REJECT
-AND, ((DOMAIN, home-bff-mtop.cainiao.com), (PROTOCOL, UDP)), REJECT
-AND, ((DOMAIN, nbpushcenter-mtop.cainiao.com), (PROTOCOL, UDP)), REJECT
-AND, ((DOMAIN, cnactivitycenter-mtop.cainiao.com), (PROTOCOL, UDP)), REJECT
-AND, ((DOMAIN, cn-lde-mtop.cainiao.com), (PROTOCOL, UDP)), REJECT
-AND, ((DOMAIN, cn-acs.m.cainiao.com), (DEST-PORT, 443), (NOT, ((PROTOCOL, HTTPS)))), REJECT
-AND, ((DOMAIN, e2e-mtop.cainiao.com), (DEST-PORT, 443), (NOT, ((PROTOCOL, HTTPS)))), REJECT
-AND, ((DOMAIN, netflow-mtop.cainiao.com), (DEST-PORT, 443), (NOT, ((PROTOCOL, HTTPS)))), REJECT
-AND, ((DOMAIN, netflow-reply-mtop.cainiao.com), (DEST-PORT, 443), (NOT, ((PROTOCOL, HTTPS)))), REJECT
-AND, ((DOMAIN, home-bff-mtop.cainiao.com), (DEST-PORT, 443), (NOT, ((PROTOCOL, HTTPS)))), REJECT
-AND, ((DOMAIN, nbpushcenter-mtop.cainiao.com), (DEST-PORT, 443), (NOT, ((PROTOCOL, HTTPS)))), REJECT
-AND, ((DOMAIN, cnactivitycenter-mtop.cainiao.com), (DEST-PORT, 443), (NOT, ((PROTOCOL, HTTPS)))), REJECT
-AND, ((DOMAIN, cn-lde-mtop.cainiao.com), (DEST-PORT, 443), (NOT, ((PROTOCOL, HTTPS)))), REJECT
-AND, ((DOMAIN, cn-acs.m.cainiao.com), (DEST-PORT, 80)), REJECT
-AND, ((DOMAIN, e2e-mtop.cainiao.com), (DEST-PORT, 80)), REJECT
-AND, ((DOMAIN, netflow-mtop.cainiao.com), (DEST-PORT, 80)), REJECT
-DOMAIN, admonitor-feedback.cn-hangzhou.log.aliyuncs.com, REJECT
-DOMAIN, adtrack.qianwen.com, REJECT
-DOMAIN, unet.ucweb.com, REJECT
-DOMAIN, nbnetflow-reply-log.cn-wulanchabu.log.aliyuncs.com, REJECT
-DOMAIN, h-adashx.ut.cainiao.com, REJECT
-DOMAIN, cainiao-app-logs.cn-zhangjiakou.log.aliyuncs.com, REJECT
-DOMAIN, report-user-online-event.cn-wulanchabu.log.aliyuncs.com, REJECT
-DOMAIN, tnc3-alisc1.zijieapi.com, REJECT
-DOMAIN, mssdk.volces.com, REJECT
-DOMAIN, gm.mmstat.com, REJECT
-DOMAIN, s-gm.mmstat.com, REJECT
-DOMAIN, log.mmstat.com, REJECT
-DOMAIN, wgo.mmstat.com, REJECT
+DOMAIN, amdc.m.taobao.com, REJECT-NO-DROP
+AND, ((DOMAIN, cn-acs.m.cainiao.com), (PROTOCOL, QUIC)), REJECT-NO-DROP
+AND, ((DOMAIN, e2e-mtop.cainiao.com), (PROTOCOL, QUIC)), REJECT-NO-DROP
+AND, ((DOMAIN, netflow-mtop.cainiao.com), (PROTOCOL, QUIC)), REJECT-NO-DROP
+AND, ((DOMAIN, netflow-reply-mtop.cainiao.com), (PROTOCOL, QUIC)), REJECT-NO-DROP
+AND, ((DOMAIN, home-bff-mtop.cainiao.com), (PROTOCOL, QUIC)), REJECT-NO-DROP
+AND, ((DOMAIN, nbpushcenter-mtop.cainiao.com), (PROTOCOL, QUIC)), REJECT-NO-DROP
+AND, ((DOMAIN, cnactivitycenter-mtop.cainiao.com), (PROTOCOL, QUIC)), REJECT-NO-DROP
+AND, ((DOMAIN, cn-lde-mtop.cainiao.com), (PROTOCOL, QUIC)), REJECT-NO-DROP
+AND, ((DOMAIN, cn-acs.m.cainiao.com), (DEST-PORT, 443), (NOT, ((PROTOCOL, HTTPS)))), REJECT-NO-DROP
+AND, ((DOMAIN, e2e-mtop.cainiao.com), (DEST-PORT, 443), (NOT, ((PROTOCOL, HTTPS)))), REJECT-NO-DROP
+AND, ((DOMAIN, netflow-mtop.cainiao.com), (DEST-PORT, 443), (NOT, ((PROTOCOL, HTTPS)))), REJECT-NO-DROP
+AND, ((DOMAIN, netflow-reply-mtop.cainiao.com), (DEST-PORT, 443), (NOT, ((PROTOCOL, HTTPS)))), REJECT-NO-DROP
+AND, ((DOMAIN, home-bff-mtop.cainiao.com), (DEST-PORT, 443), (NOT, ((PROTOCOL, HTTPS)))), REJECT-NO-DROP
+AND, ((DOMAIN, nbpushcenter-mtop.cainiao.com), (DEST-PORT, 443), (NOT, ((PROTOCOL, HTTPS)))), REJECT-NO-DROP
+AND, ((DOMAIN, cnactivitycenter-mtop.cainiao.com), (DEST-PORT, 443), (NOT, ((PROTOCOL, HTTPS)))), REJECT-NO-DROP
+AND, ((DOMAIN, cn-lde-mtop.cainiao.com), (DEST-PORT, 443), (NOT, ((PROTOCOL, HTTPS)))), REJECT-NO-DROP
+AND, ((DOMAIN, cn-acs.m.cainiao.com), (DEST-PORT, 80)), REJECT-NO-DROP
+AND, ((DOMAIN, e2e-mtop.cainiao.com), (DEST-PORT, 80)), REJECT-NO-DROP
+AND, ((DOMAIN, netflow-mtop.cainiao.com), (DEST-PORT, 80)), REJECT-NO-DROP
+AND, ((DOMAIN, cn-lde-mtop.cainiao.com), (DEST-PORT, 80)), REJECT-NO-DROP
+DOMAIN, admonitor-feedback.cn-hangzhou.log.aliyuncs.com, REJECT-NO-DROP
+DOMAIN, adtrack.qianwen.com, REJECT-NO-DROP
+DOMAIN, unet.ucweb.com, REJECT-NO-DROP
+DOMAIN, nbnetflow-reply-log.cn-wulanchabu.log.aliyuncs.com, REJECT-NO-DROP
+DOMAIN, h-adashx.ut.cainiao.com, REJECT-NO-DROP
+DOMAIN, cainiao-app-logs.cn-zhangjiakou.log.aliyuncs.com, REJECT-NO-DROP
+DOMAIN, report-user-online-event.cn-wulanchabu.log.aliyuncs.com, REJECT-NO-DROP
+DOMAIN, tnc3-alisc1.zijieapi.com, REJECT-NO-DROP
+DOMAIN, mssdk.volces.com, REJECT-NO-DROP
+DOMAIN, gm.mmstat.com, REJECT-NO-DROP
+DOMAIN, s-gm.mmstat.com, REJECT-NO-DROP
+DOMAIN, log.mmstat.com, REJECT-NO-DROP
+DOMAIN, wgo.mmstat.com, REJECT-NO-DROP
+DOMAIN-SUFFIX, cainiao.com, DIRECT
+DOMAIN, dorangesource.alicdn.com, DIRECT
+
+[Rewrite]
+^https?:\/\/(?:cn-acs\.m|e2e-mtop|netflow-mtop|netflow-reply-mtop|home-bff-mtop|nbpushcenter-mtop|cnactivitycenter-mtop|cn-lde-mtop)\.cainiao\.com\/gw\/ header-replace Accept-Encoding gzip
+^https?:\/\/(?:cn-acs\.m|e2e-mtop|netflow-mtop|netflow-reply-mtop|home-bff-mtop|nbpushcenter-mtop|cnactivitycenter-mtop|cn-lde-mtop)\.cainiao\.com\/gw\/ header-del available-dictionary Available-Dictionary x-zstd X-Zstd
+^https?:\/\/(?:cn-acs\.m|e2e-mtop|netflow-mtop|netflow-reply-mtop|home-bff-mtop|nbpushcenter-mtop|cnactivitycenter-mtop|cn-lde-mtop|page)\.cainiao\.com\/ response-header-replace Alt-Svc clear
 
 [Script]
 http-request ^https?:\/\/dorangesource\.alicdn\.com\/nscn[a-z]+\.json(\?|$) script-path=https://raw.githubusercontent.com/xingjiu29/Cainiao/refs/heads/main/Cainiao.js, timeout=10, tag=菜鸟-云控本地下发
