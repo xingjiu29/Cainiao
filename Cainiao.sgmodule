@@ -14,25 +14,12 @@ AND,((PROTOCOL,UDP),(DEST-PORT,443),(DOMAIN,home-bff-mtop.cainiao.com)),REJECT-N
 AND,((PROTOCOL,UDP),(DEST-PORT,443),(DOMAIN,nbpushcenter-mtop.cainiao.com)),REJECT-NO-DROP
 AND,((PROTOCOL,UDP),(DEST-PORT,443),(DOMAIN,cnactivitycenter-mtop.cainiao.com)),REJECT-NO-DROP
 AND,((PROTOCOL,UDP),(DEST-PORT,443),(DOMAIN,cn-lde-mtop.cainiao.com)),REJECT-NO-DROP
-AND,((DEST-PORT,80),(DOMAIN,cn-acs.m.cainiao.com)),REJECT-NO-DROP
-AND,((DEST-PORT,80),(DOMAIN,e2e-mtop.cainiao.com)),REJECT-NO-DROP
-AND,((DEST-PORT,80),(DOMAIN,netflow-mtop.cainiao.com)),REJECT-NO-DROP
-AND,((DEST-PORT,80),(DOMAIN,cn-lde-mtop.cainiao.com)),REJECT-NO-DROP
-DOMAIN,admonitor-feedback.cn-hangzhou.log.aliyuncs.com,REJECT-NO-DROP
 DOMAIN,adtrack.qianwen.com,REJECT-NO-DROP
 DOMAIN,unet.ucweb.com,REJECT-NO-DROP
-DOMAIN,nbnetflow-reply-log.cn-wulanchabu.log.aliyuncs.com,REJECT-NO-DROP
-DOMAIN,h-adashx.ut.cainiao.com,REJECT-NO-DROP
-DOMAIN,cainiao-app-logs.cn-zhangjiakou.log.aliyuncs.com,REJECT-NO-DROP
-DOMAIN,report-user-online-event.cn-wulanchabu.log.aliyuncs.com,REJECT-NO-DROP
 DOMAIN,tnc3-alisc1.zijieapi.com,REJECT-NO-DROP
 DOMAIN,mssdk.volces.com,REJECT-NO-DROP
-DOMAIN,gm.mmstat.com,REJECT-NO-DROP
-DOMAIN,s-gm.mmstat.com,REJECT-NO-DROP
-DOMAIN,log.mmstat.com,REJECT-NO-DROP
-DOMAIN,wgo.mmstat.com,REJECT-NO-DROP
 DOMAIN-SUFFIX,cainiao.com,DIRECT
-DOMAIN,dorangesource.alicdn.com,DIRECT
+DOMAIN-SUFFIX,alicdn.com,DIRECT
 
 [Header Rewrite]
 http-request ^https?:\/\/(?:cn-acs\.m|e2e-mtop|netflow-mtop|netflow-reply-mtop|home-bff-mtop|nbpushcenter-mtop|cnactivitycenter-mtop|cn-lde-mtop)\.cainiao\.com\/gw\/ header-replace Accept-Encoding gzip
@@ -41,10 +28,11 @@ http-request ^https?:\/\/(?:cn-acs\.m|e2e-mtop|netflow-mtop|netflow-reply-mtop|h
 http-response ^https?:\/\/(?:cn-acs\.m|e2e-mtop|netflow-mtop|netflow-reply-mtop|home-bff-mtop|nbpushcenter-mtop|cnactivitycenter-mtop|cn-lde-mtop|page)\.cainiao\.com\/ header-replace Alt-Svc clear
 
 [Script]
-菜鸟云控本地下发 = type=http-request, pattern=^https?:\/\/dorangesource\.alicdn\.com\/nscn[a-z]+\.json(\?|$), script-path=https://raw.githubusercontent.com/xingjiu29/Cainiao/refs/heads/main/Cainiao.js
-菜鸟拦截信息流与浮窗上报 = type=http-request, pattern=^https?:\/\/(netflow-mtop\.cainiao\.com|netflow-reply-mtop\.cainiao\.com|home-bff-mtop\.cainiao\.com|nbpushcenter-mtop\.cainiao\.com|cnactivitycenter-mtop\.cainiao\.com|cn-acs\.m\.cainiao\.com)\/gw\/(mtop\.cainiao\.guoguo\.nbnetflow\.ads\.index\.cn|mtop\.cainiao\.adkeyword\.get\.cn|mtop\.cainiao\.tdbuyer\.agent\.activity\.title\.config\.cn|mtop\.cainiao\.app\.home\.v90\.bottom\.area|mtop\.cainiao\.app\.home\.tabbar\.marketing\.get\.cn|mtop\.cainiao\.nbpushcenter\.package\.homepage\.pop\.cn|mtop\.cnactivitycenter\.feedsactivity\.queryexpandprogress\.cn|mtop\.cainiao\.guoguo\.ads\.(expose\.mreply|expose\.reply|click\.reply|close\.reply)\.cn)\/, script-path=https://raw.githubusercontent.com/xingjiu29/Cainiao/refs/heads/main/Cainiao.js
+菜鸟云控本地极速下发 = type=http-request, pattern=^https?:\/\/dorangesource\.alicdn\.com\/nscn[a-z]+\.json(\?|$), script-path=https://raw.githubusercontent.com/xingjiu29/Cainiao/refs/heads/main/Cainiao.js
+菜鸟极速拦截信息流与浮窗上报 = type=http-request, pattern=^https?:\/\/(netflow-mtop\.cainiao\.com|netflow-reply-mtop\.cainiao\.com|home-bff-mtop\.cainiao\.com|nbpushcenter-mtop\.cainiao\.com|cnactivitycenter-mtop\.cainiao\.com|cn-acs\.m\.cainiao\.com)\/gw\/(mtop\.cainiao\.guoguo\.nbnetflow\.ads\.index\.cn|mtop\.cainiao\.adkeyword\.get\.cn|mtop\.cainiao\.tdbuyer\.agent\.activity\.title\.config\.cn|mtop\.cainiao\.app\.home\.v90\.bottom\.area|mtop\.cainiao\.school\.homedelivery\.app\.home\.entry\.bubble\.cn|mtop\.cainiao\.app\.home\.tabbar\.marketing\.get\.cn|mtop\.cainiao\.nbpushcenter\.package\.homepage\.pop\.cn|mtop\.cnactivitycenter\.feedsactivity\.queryexpandprogress\.cn|mtop\.cainiao\.guoguo\.ads\.(expose\.mreply|expose\.reply|click\.reply|close\.reply)\.cn)\/, script-path=https://raw.githubusercontent.com/xingjiu29/Cainiao/refs/heads/main/Cainiao.js
+菜鸟极速拦截寄件与详情黑名单广告位 = type=http-request, pattern=^https?:\/\/(?:cn-acs\.m\.cainiao\.com\/gw\/mtop\.cainiao\.guoguo\.tdwxgateway\.ads\.show\.cn\/.*(?:%22|")pit(?:%22|")(?:%3A|:)(?:%22|")(?:629|1852|1933|1938|2069|2656|2660|2740|2748|2787|2788|2794|2823|2832|2833)(?:%22|")|netflow-mtop\.cainiao\.com\/gw\/mtop\.cainiao\.guoguo\.nbnetflow\.ads\.show\.cn\/.*(?:%22|")pit(?:%22|")(?:%3A|:)(?:%22|")(?:10|52|177|328|366|469|481|498|615|618|894|899|1018|1028|1137|1332|1371|1372|1431|1498|1555|1562|1788|1827|1893|2090|2114|2117|2163|2189|2190|2351|2373|2415|2466|2467|2468|2485|2491|2506|2575|2621|2714|2719|2721|2756)(?:%22|")), script-path=https://raw.githubusercontent.com/xingjiu29/Cainiao/refs/heads/main/Cainiao.js
 菜鸟云控索引接管 = type=http-response, pattern=^https?:\/\/dorangesource\.alicdn\.com\/im[a-z0-9]+\.json(\?|$), requires-body=1, max-size=-1, script-path=https://raw.githubusercontent.com/xingjiu29/Cainiao/refs/heads/main/Cainiao.js
-菜鸟全场景去广告与净化 = type=http-response, pattern=^https?:\/\/(cn-acs\.m\.cainiao\.com|e2e-mtop\.cainiao\.com|netflow-mtop\.cainiao\.com|home-bff-mtop\.cainiao\.com|cn-lde-mtop\.cainiao\.com)\/gw\/(mtop\.cainiao\.guoguo\.nbnetflow\.ads\.(mshow|show|batch\.show\.v2)(\.cn)?|mtop\.cainiao\.guoguo\.tdwxgateway\.ads\.show\.cn|mtop\.cainiao\.app\.e2e\.engine\.page\.fetch(\.cn)?|mtop\.cainiao\.tdbuyer\.cvr\.user\.strategy\.cn|mtop\.cainiao\.tdservicedisplay\.service\.list\.discount\.cn|mtop\.cainiao\.tdbuyer\.cusmer\.group\.international\.get\.global\.cn|mtop\.cainiao\.school\.homedelivery\.app\.home\.entry\.bubble\.cn|mtop\.cainiao\.lde\.detail\.ordercode\.mailno\.rescode\.get\.cn)\/, requires-body=1, max-size=-1, script-path=https://raw.githubusercontent.com/xingjiu29/Cainiao/refs/heads/main/Cainiao.js
+菜鸟全场景去广告与净化 = type=http-response, pattern=^https?:\/\/(cn-acs\.m\.cainiao\.com|e2e-mtop\.cainiao\.com|netflow-mtop\.cainiao\.com|cn-lde-mtop\.cainiao\.com)\/gw\/(mtop\.cainiao\.guoguo\.nbnetflow\.ads\.(mshow|show|batch\.show\.v2)(\.cn)?|mtop\.cainiao\.guoguo\.tdwxgateway\.ads\.show\.cn|mtop\.cainiao\.app\.e2e\.engine\.page\.fetch(\.cn)?|mtop\.cainiao\.tdbuyer\.cvr\.user\.strategy\.cn|mtop\.cainiao\.tdservicedisplay\.service\.list\.discount\.cn|mtop\.cainiao\.tdbuyer\.cusmer\.group\.international\.get\.global\.cn|mtop\.cainiao\.lde\.detail\.ordercode\.mailno\.rescode\.get\.cn)\/, requires-body=1, max-size=-1, script-path=https://raw.githubusercontent.com/xingjiu29/Cainiao/refs/heads/main/Cainiao.js
 菜鸟寄件页AI与营销模块净化 = type=http-response, pattern=^https?:\/\/page\.cainiao\.com\/mcn\/union-post(\/index\.html)?(\?|#|$), requires-body=1, max-size=-1, script-path=https://raw.githubusercontent.com/xingjiu29/Cainiao/refs/heads/main/Cainiao.js
 
 [MITM]
