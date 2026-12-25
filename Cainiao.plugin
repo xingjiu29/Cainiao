@@ -15,6 +15,7 @@ AND, ((DOMAIN, netflow-reply-mtop.cainiao.com), (PROTOCOL, UDP)), REJECT
 AND, ((DOMAIN, home-bff-mtop.cainiao.com), (PROTOCOL, UDP)), REJECT
 AND, ((DOMAIN, nbpushcenter-mtop.cainiao.com), (PROTOCOL, UDP)), REJECT
 AND, ((DOMAIN, cnactivitycenter-mtop.cainiao.com), (PROTOCOL, UDP)), REJECT
+AND, ((DOMAIN, cn-lde-mtop.cainiao.com), (PROTOCOL, UDP)), REJECT
 AND, ((DOMAIN, cn-acs.m.cainiao.com), (DEST-PORT, 443), (NOT, ((PROTOCOL, HTTPS)))), REJECT
 AND, ((DOMAIN, e2e-mtop.cainiao.com), (DEST-PORT, 443), (NOT, ((PROTOCOL, HTTPS)))), REJECT
 AND, ((DOMAIN, netflow-mtop.cainiao.com), (DEST-PORT, 443), (NOT, ((PROTOCOL, HTTPS)))), REJECT
@@ -22,6 +23,7 @@ AND, ((DOMAIN, netflow-reply-mtop.cainiao.com), (DEST-PORT, 443), (NOT, ((PROTOC
 AND, ((DOMAIN, home-bff-mtop.cainiao.com), (DEST-PORT, 443), (NOT, ((PROTOCOL, HTTPS)))), REJECT
 AND, ((DOMAIN, nbpushcenter-mtop.cainiao.com), (DEST-PORT, 443), (NOT, ((PROTOCOL, HTTPS)))), REJECT
 AND, ((DOMAIN, cnactivitycenter-mtop.cainiao.com), (DEST-PORT, 443), (NOT, ((PROTOCOL, HTTPS)))), REJECT
+AND, ((DOMAIN, cn-lde-mtop.cainiao.com), (DEST-PORT, 443), (NOT, ((PROTOCOL, HTTPS)))), REJECT
 AND, ((DOMAIN, cn-acs.m.cainiao.com), (DEST-PORT, 80)), REJECT
 AND, ((DOMAIN, e2e-mtop.cainiao.com), (DEST-PORT, 80)), REJECT
 AND, ((DOMAIN, netflow-mtop.cainiao.com), (DEST-PORT, 80)), REJECT
@@ -43,8 +45,8 @@ DOMAIN, wgo.mmstat.com, REJECT
 http-request ^https?:\/\/dorangesource\.alicdn\.com\/nscn[a-z]+\.json(\?|$) script-path=https://raw.githubusercontent.com/xingjiu29/Cainiao/refs/heads/main/Cainiao.js, timeout=10, tag=菜鸟-云控本地极速下发
 http-request ^https?:\/\/(netflow-mtop\.cainiao\.com|netflow-reply-mtop\.cainiao\.com|home-bff-mtop\.cainiao\.com|nbpushcenter-mtop\.cainiao\.com|cnactivitycenter-mtop\.cainiao\.com|cn-acs\.m\.cainiao\.com)\/gw\/(mtop\.cainiao\.guoguo\.nbnetflow\.ads\.index\.cn|mtop\.cainiao\.adkeyword\.get\.cn|mtop\.cainiao\.tdbuyer\.agent\.activity\.title\.config\.cn|mtop\.cainiao\.app\.home\.v90\.bottom\.area|mtop\.cainiao\.app\.home\.tabbar\.marketing\.get\.cn|mtop\.cainiao\.nbpushcenter\.package\.homepage\.pop\.cn|mtop\.cnactivitycenter\.feedsactivity\.queryexpandprogress\.cn|mtop\.cainiao\.guoguo\.ads\.(expose\.mreply|expose\.reply|click\.reply|close\.reply)\.cn)\/ script-path=https://raw.githubusercontent.com/xingjiu29/Cainiao/refs/heads/main/Cainiao.js, timeout=10, tag=菜鸟-极速拦截信息流与浮窗上报
 http-response ^https?:\/\/dorangesource\.alicdn\.com\/im[a-z0-9]+\.json(\?|$) script-path=https://raw.githubusercontent.com/xingjiu29/Cainiao/refs/heads/main/Cainiao.js, requires-body=true, timeout=10, tag=菜鸟-云控索引接管
-http-response ^https?:\/\/(cn-acs\.m\.cainiao\.com|e2e-mtop\.cainiao\.com|netflow-mtop\.cainiao\.com|home-bff-mtop\.cainiao\.com)\/gw\/(mtop\.cainiao\.guoguo\.nbnetflow\.ads\.(mshow|show|batch\.show\.v2)(\.cn)?|mtop\.cainiao\.guoguo\.tdwxgateway\.ads\.show\.cn|mtop\.cainiao\.app\.e2e\.engine\.page\.fetch(\.cn)?|mtop\.cainiao\.tdbuyer\.cvr\.user\.strategy\.cn|mtop\.cainiao\.tdservicedisplay\.service\.list\.discount\.cn|mtop\.cainiao\.tdbuyer\.cusmer\.group\.international\.get\.global\.cn|mtop\.cainiao\.school\.homedelivery\.app\.home\.entry\.bubble\.cn)\/ script-path=https://raw.githubusercontent.com/xingjiu29/Cainiao/refs/heads/main/Cainiao.js, requires-body=true, timeout=10, tag=菜鸟-全场景去广告与净化
+http-response ^https?:\/\/(cn-acs\.m\.cainiao\.com|e2e-mtop\.cainiao\.com|netflow-mtop\.cainiao\.com|home-bff-mtop\.cainiao\.com|cn-lde-mtop\.cainiao\.com)\/gw\/(mtop\.cainiao\.guoguo\.nbnetflow\.ads\.(mshow|show|batch\.show\.v2)(\.cn)?|mtop\.cainiao\.guoguo\.tdwxgateway\.ads\.show\.cn|mtop\.cainiao\.app\.e2e\.engine\.page\.fetch(\.cn)?|mtop\.cainiao\.tdbuyer\.cvr\.user\.strategy\.cn|mtop\.cainiao\.tdservicedisplay\.service\.list\.discount\.cn|mtop\.cainiao\.tdbuyer\.cusmer\.group\.international\.get\.global\.cn|mtop\.cainiao\.school\.homedelivery\.app\.home\.entry\.bubble\.cn|mtop\.cainiao\.lde\.detail\.ordercode\.mailno\.rescode\.get\.cn)\/ script-path=https://raw.githubusercontent.com/xingjiu29/Cainiao/refs/heads/main/Cainiao.js, requires-body=true, timeout=10, tag=菜鸟-全场景去广告与净化
 http-response ^https?:\/\/page\.cainiao\.com\/mcn\/union-post(\/index\.html)?(\?|#|$) script-path=https://raw.githubusercontent.com/xingjiu29/Cainiao/refs/heads/main/Cainiao.js, requires-body=true, timeout=10, tag=菜鸟-寄件页AI与营销模块净化
 
 [MitM]
-hostname = cn-acs.m.cainiao.com, e2e-mtop.cainiao.com, netflow-mtop.cainiao.com, netflow-reply-mtop.cainiao.com, home-bff-mtop.cainiao.com, nbpushcenter-mtop.cainiao.com, cnactivitycenter-mtop.cainiao.com, page.cainiao.com, dorangesource.alicdn.com
+hostname = cn-acs.m.cainiao.com, e2e-mtop.cainiao.com, netflow-mtop.cainiao.com, netflow-reply-mtop.cainiao.com, home-bff-mtop.cainiao.com, nbpushcenter-mtop.cainiao.com, cnactivitycenter-mtop.cainiao.com, cn-lde-mtop.cainiao.com, page.cainiao.com, dorangesource.alicdn.com
