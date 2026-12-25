@@ -3,26 +3,6 @@
 #!author = 杏九
 #!icon = 
 
-[Argument]
-iconPickUp = switch, true, tag = 首页金刚位-取包裹, desc = 隐藏首页金刚位「取包裹」图标
-iconSendMail = switch, true, tag = 首页金刚位-寄包裹, desc = 隐藏首页金刚位「寄包裹」图标
-iconGuojiang = switch, true, tag = 首页金刚位-裹酱, desc = 隐藏首页金刚位「裹酱」图标（关闭隐藏恢复时自动去动画显示静态图标）
-iconCashback = switch, true, tag = 首页金刚位-笔笔返, desc = 隐藏首页金刚位「笔笔返」图标
-iconFlash = switch, true, tag = 首页金刚位-同城闪送, desc = 隐藏首页金刚位「同城闪送」图标
-iconCode = switch, true, tag = 首页金刚位-出库码, desc = 隐藏经典首页金刚位「出库码」图标
-iconRecycle = switch, true, tag = 首页金刚位-菜鸟回收, desc = 隐藏首页金刚位「菜鸟回收」图标
-iconDiscountSend = switch, true, tag = 首页金刚位-特惠寄, desc = 隐藏首页金刚位「特惠寄」图标
-iconRedPacket = switch, true, tag = 首页金刚位-红包乐园, desc = 隐藏首页金刚位「红包乐园」图标
-iconSaveMoney = switch, true, tag = 首页金刚位-越买越省, desc = 隐藏首页金刚位「越买越省」图标
-iconTreasure = switch, true, tag = 首页金刚位-地图寻宝, desc = 隐藏首页金刚位「地图寻宝」图标
-iconPlanet = switch, true, tag = 首页金刚位-包裹星球, desc = 隐藏首页金刚位「包裹星球」图标
-iconWish = switch, true, tag = 首页金刚位-许愿好礼, desc = 隐藏首页金刚位「许愿好礼」图标
-iconB2b = switch, true, tag = 首页金刚位-B端查件, desc = 隐藏首页金刚位「B端查件」图标
-iconCharity = switch, true, tag = 首页金刚位-免费公益, desc = 隐藏首页金刚位「免费公益」图标
-iconCalc = switch, true, tag = 首页金刚位-运费计算器, desc = 隐藏首页金刚位「运费计算器」图标
-iconMore = switch, true, tag = 首页金刚位-更多, desc = 隐藏首页金刚位「更多」图标
-iconOther = switch, true, tag = 首页金刚位-其他与新增图标, desc = 白名单兜底：隐藏万人团、欢乐赢红包及未来新增的未知图标
-
 [Rule]
 DOMAIN, amdc.m.taobao.com, REJECT
 AND, ((DOMAIN, cn-acs.m.cainiao.com), (PROTOCOL, UDP)), REJECT
@@ -60,7 +40,7 @@ DOMAIN, wgo.mmstat.com, REJECT
 http-request ^https?:\/\/dorangesource\.alicdn\.com\/nscn[a-z]+\.json(\?|$) script-path=https://raw.githubusercontent.com/xingjiu29/Cainiao/refs/heads/main/Cainiao.js, timeout=10, tag=菜鸟-云控本地极速下发
 http-request ^https?:\/\/(netflow-mtop\.cainiao\.com|netflow-reply-mtop\.cainiao\.com|home-bff-mtop\.cainiao\.com|nbpushcenter-mtop\.cainiao\.com|cnactivitycenter-mtop\.cainiao\.com|cn-acs\.m\.cainiao\.com)\/gw\/(mtop\.cainiao\.guoguo\.nbnetflow\.ads\.index\.cn|mtop\.cainiao\.adkeyword\.get\.cn|mtop\.cainiao\.tdbuyer\.agent\.activity\.title\.config\.cn|mtop\.cainiao\.app\.home\.v90\.bottom\.area|mtop\.cainiao\.app\.home\.tabbar\.marketing\.get\.cn|mtop\.cainiao\.nbpushcenter\.package\.homepage\.pop\.cn|mtop\.cnactivitycenter\.feedsactivity\.queryexpandprogress\.cn|mtop\.cainiao\.guoguo\.ads\.(expose\.mreply|expose\.reply|click\.reply|close\.reply)\.cn)\/ script-path=https://raw.githubusercontent.com/xingjiu29/Cainiao/refs/heads/main/Cainiao.js, timeout=10, tag=菜鸟-极速拦截信息流与浮窗上报
 http-response ^https?:\/\/dorangesource\.alicdn\.com\/im[a-z0-9]+\.json(\?|$) script-path=https://raw.githubusercontent.com/xingjiu29/Cainiao/refs/heads/main/Cainiao.js, requires-body=true, timeout=10, tag=菜鸟-云控索引接管
-http-response ^https?:\/\/(cn-acs\.m\.cainiao\.com|e2e-mtop\.cainiao\.com|netflow-mtop\.cainiao\.com|home-bff-mtop\.cainiao\.com)\/gw\/(mtop\.cainiao\.guoguo\.nbnetflow\.ads\.(mshow|show|batch\.show\.v2)(\.cn)?|mtop\.cainiao\.guoguo\.tdwxgateway\.ads\.show\.cn|mtop\.cainiao\.app\.e2e\.engine\.page\.fetch(\.cn)?|mtop\.cainiao\.tdbuyer\.cvr\.user\.strategy\.cn|mtop\.cainiao\.tdservicedisplay\.service\.list\.discount\.cn|mtop\.cainiao\.tdbuyer\.cusmer\.group\.international\.get\.global\.cn|mtop\.cainiao\.school\.homedelivery\.app\.home\.entry\.bubble\.cn)\/ script-path=https://raw.githubusercontent.com/xingjiu29/Cainiao/refs/heads/main/Cainiao.js, requires-body=true, timeout=10, tag=菜鸟-全场景去广告与净化, argument={iconPickUp,iconSendMail,iconGuojiang,iconCashback,iconFlash,iconCode,iconRecycle,iconDiscountSend,iconRedPacket,iconSaveMoney,iconTreasure,iconPlanet,iconWish,iconB2b,iconCharity,iconCalc,iconMore,iconOther}
+http-response ^https?:\/\/(cn-acs\.m\.cainiao\.com|e2e-mtop\.cainiao\.com|netflow-mtop\.cainiao\.com|home-bff-mtop\.cainiao\.com)\/gw\/(mtop\.cainiao\.guoguo\.nbnetflow\.ads\.(mshow|show|batch\.show\.v2)(\.cn)?|mtop\.cainiao\.guoguo\.tdwxgateway\.ads\.show\.cn|mtop\.cainiao\.app\.e2e\.engine\.page\.fetch(\.cn)?|mtop\.cainiao\.tdbuyer\.cvr\.user\.strategy\.cn|mtop\.cainiao\.tdservicedisplay\.service\.list\.discount\.cn|mtop\.cainiao\.tdbuyer\.cusmer\.group\.international\.get\.global\.cn|mtop\.cainiao\.school\.homedelivery\.app\.home\.entry\.bubble\.cn)\/ script-path=https://raw.githubusercontent.com/xingjiu29/Cainiao/refs/heads/main/Cainiao.js, requires-body=true, timeout=10, tag=菜鸟-全场景去广告与净化
 http-response ^https?:\/\/page\.cainiao\.com\/mcn\/union-post(\/index\.html)?(\?|#|$) script-path=https://raw.githubusercontent.com/xingjiu29/Cainiao/refs/heads/main/Cainiao.js, requires-body=true, timeout=10, tag=菜鸟-寄件页AI与营销模块净化
 
 [MitM]
