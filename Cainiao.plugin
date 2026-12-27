@@ -12,7 +12,7 @@ DOMAIN, amdc.alipay.com.cn, REJECT-NO-DROP
 DOMAIN, amdc.alipay.com, REJECT-NO-DROP
 #DOMAIN, amdc-thirdparty.alipay.com, REJECT-NO-DROP
 DOMAIN, mdgw.alipay.com, REJECT-NO-DROP
-#DOMAIN, mcgw.alipay.com, REJECT-NO-DROP
+DOMAIN, mcgw.alipay.com, REJECT-NO-DROP
 DOMAIN, mugw.alipay.com, REJECT-NO-DROP
 DOMAIN, aquic.alipay.com, REJECT-NO-DROP
 DOMAIN, streamgw-quic.alipay.com, REJECT-NO-DROP
